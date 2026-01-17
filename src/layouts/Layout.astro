@@ -1,22 +1,83 @@
+---
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.jsx";
+import Player from "../components/Player.jsx";
+import { ClientRouter } from "astro:transitions";
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Colombia Latin Music</title>
+  </head>
+
+  <body class="bg-[#030b33] text-white overflow-hidden">
+    <main id="app" class="relative h-screen flex flex-col md:flex-row overflow-auto">
+      <Sidebar client:load />
+
+      <!-- Contenido principal -->
+      <aside
+        id="module"
+        class="flex-1 flex flex-col items-center justify-center transition-all duration-300"
+      >
+        
+          <slot />
+       
+      </aside>
+
+      <!-- Player persistente -->
+      <div id="playerContainer" class="fixed bottom-0 left-0 w-full z-50">
+        <Player client:load />
+      </div>
+    </main>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  #module {
+    background: linear-gradient(270deg, rgba(5, 32, 164, 1) 0%, rgba(15, 14, 57, 1) 100%);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease-in-out infinite;
+  }
+
+  @keyframes gradientMove {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  #btn-grad {
+    margin: 0;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    display: block;
+  }
+
+  #btn-grad:hover {
+    background-image: linear-gradient(
+      to right,
+      rgba(5, 32, 164, 1) 0%,
+      rgba(15, 14, 57, 0) 100%
+    );
+  }
+
+  #btn-grad.active {
+    background-image: linear-gradient(
+      to right,
+      rgba(5, 32, 164, 1) 0%,
+      rgba(15, 14, 57, 0) 100%
+    );
+  }
 </style>
